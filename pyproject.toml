@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "novelty-enforcer"
+version = "0.1.0"
+description = "Algorithmic boilerplate suppression: a novelty/coherence constraint pair with negative selection and a modulated floor."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Earthian" }]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+keywords = ["novelty", "boilerplate", "negative-selection", "filtering", "nlp"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[tool.setuptools]
+packages = ["novelty_enforcer"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
