@@ -44,7 +44,7 @@ BOILERPLATE: Tuple[str, ...] = (
 @dataclass
 class Candidate:
     """A candidate output: an embedding, a coherence score, a payload."""
-    vector: Sequence[float]
+    vector: Sequence[float] | np.ndarray
     validity: float
     payload: Any = None
 
@@ -80,7 +80,8 @@ class NoveltyEnforcer:
         return np.asarray(self.embedder(text, self.embedding_dim),
                           dtype=np.float32).reshape(-1)
 
-    def semantic_distance(self, candidate_vector: Sequence[float]) -> float:
+    def semantic_distance(
+            self, candidate_vector: Sequence[float] | np.ndarray) -> float:
         v = np.asarray(candidate_vector, dtype=np.float32).reshape(-1)
         if v.shape[0] != self.embedding_dim:
             raise ValueError("candidate dim != embedding_dim")
